@@ -15,7 +15,7 @@ const router = express.Router();
 router.post(
   "/creer",
   protect,
- authorizeRoles("admin"),
+ //authorizeRoles("admin"),
   createLeaveValidator,
   //validateRequest,
   asyncHandler(createFournis)
@@ -23,14 +23,14 @@ router.post(
 
 
 router.get("/", protect,
- authorizeRoles("admin"),
+ //authorizeRoles("admin"),
  asyncHandler(getMyFournis)
  );
 
 
 router.get("/onclient/:id",
    protect, 
-   authorizeRoles("admin"),
+  // authorizeRoles("admin"),
    asyncHandler(getMyonFournis)
   );
 

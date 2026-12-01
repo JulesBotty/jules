@@ -15,7 +15,7 @@ const router = express.Router();
 router.post(
   "/creer",
   protect,
- authorizeRoles("admin"),
+ //authorizeRoles("admin"),
   createLeaveValidator,
   //validateRequest,
   asyncHandler(createClient)
@@ -30,7 +30,7 @@ router.get("/", protect,
 
 router.get("/onclient/:id",
    protect, 
-   authorizeRoles("admin"),
+   //authorizeRoles("admin"),
    asyncHandler(getMyonClients)
   );
 

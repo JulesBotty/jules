@@ -60,21 +60,23 @@ const Bc = () => {
     { to: "/admin/tickets", label: "Messages" }
   ];
 
-   const navItemsl = [
+    const navItemsl = [
     { to: "/employee", label: "Dashboard" },
     { to: "/employee/apply", label: "Ouverture Dossiers" },
     { to: "/employee/history", label: "Liste de Dossiers" },
     { to: "/employee/analytics", label: "Rapport" },
-     { to: "/bpafac", label: "En attente de BPA" },
-    { to: "/bcfac", label: "En attente de BC" },
-    { to: "/factures", label: "Factures" },
-    { to: "/releves", label: "Relevés" },
+    { to: "/employee/client", label : "Gestion des Clients" },
+    { to: "/employee/fournisseurs", label : "Gestion des Fournisseurs" },
     { to: "/assurance", label: "Assurances" },
     { to: "/exo", label: "Exo" },
     { to: "/declaration", label: "Declaration" },
     { to: "/regul", label: "Regularisation" },
     { to: "/bae", label: "BAE" },
-     { to: "/employee/tickets", label: "Message" }
+    { to: "/bpafac", label: "En attente de BPA" },
+    { to: "/bcfac", label: "En attente de BC" },
+    { to: "/factures", label: "Factures" },
+    { to: "/releves", label: "Relevés" },
+    { to: "/employee/tickets", label: "Message" },
   ];
 
   const navItemsd = [

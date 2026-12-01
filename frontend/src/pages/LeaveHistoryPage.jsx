@@ -59,21 +59,23 @@ const LeaveHistoryPage = () => {
   ];
 
 
-   const navItemsl = [
+    const navItemsl = [
     { to: "/employee", label: "Dashboard" },
     { to: "/employee/apply", label: "Ouverture Dossiers" },
     { to: "/employee/history", label: "Liste de Dossiers" },
     { to: "/employee/analytics", label: "Rapport" },
-     { to: "/bpafac", label: "En attente de BPA" },
-    { to: "/bcfac", label: "En attente de BC" },
-    { to: "/factures", label: "Factures" },
-    { to: "/releves", label: "Relevés" },
+    { to: "/employee/client", label : "Gestion des Clients" },
+    { to: "/employee/fournisseurs", label : "Gestion des Fournisseurs" },
     { to: "/assurance", label: "Assurances" },
     { to: "/exo", label: "Exo" },
     { to: "/declaration", label: "Declaration" },
     { to: "/regul", label: "Regularisation" },
     { to: "/bae", label: "BAE" },
-     { to: "/employee/tickets", label: "Message" },
+    { to: "/bpafac", label: "En attente de BPA" },
+    { to: "/bcfac", label: "En attente de BC" },
+    { to: "/factures", label: "Factures" },
+    { to: "/releves", label: "Relevés" },
+    { to: "/employee/tickets", label: "Message" },
   ];
 
 
@@ -109,7 +111,7 @@ const LeaveHistoryPage = () => {
     const load = async () => {
       setLoading(true);
       try {
-        const { data } = await client.get("/leaves/my");
+        const { data } = await client.get("/leaves/mya");
         setLeavess(data.leaves);
       } catch (err) {
         setError(err.response?.data?.message || "Unable to fetch leave history");
@@ -574,7 +576,9 @@ const LeaveHistoryPage = () => {
                 :
 
                 leavess.map((leave)=> (
+                  
                   <tr key={leave._id}>
+                   
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -632,6 +636,7 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                    
                   </tr>
                 )) 
 
@@ -649,8 +654,15 @@ const LeaveHistoryPage = () => {
     
     </SidebarLayout>
 
-   : user.poste === "Logisticien"? 
+
+
+   : 
+   
+   
+   user.poste === "Logisticien"? 
     <SidebarLayout title="Liste de Dossiers" items={navItemsl}> 
+
+   
 
     <section className="glass-card p-4 sm:p-5">
 
@@ -775,7 +787,9 @@ const LeaveHistoryPage = () => {
                 
 
                   dossierfiltred.map((leave)=> (
+                    
                    <tr key={leave._id}>
+                    
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -833,7 +847,10 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+
+                    
                   </tr>
+                 
                 ))
 
 
@@ -1034,7 +1051,9 @@ const LeaveHistoryPage = () => {
                 :
 
                 leavess.map((leave)=> (
+
                   <tr key={leave._id}>
+                  
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1092,6 +1111,7 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                   
                   </tr>
                 )) 
 
@@ -1106,12 +1126,15 @@ const LeaveHistoryPage = () => {
           </div>
         )}
       </section>
+
+    
     
     </SidebarLayout>
 
     
 
    :user.role === "admin" ? 
+
     <SidebarLayout title="Liste de Dossiers" items={navItemsa}> 
 
     <section className="glass-card p-4 sm:p-5">
@@ -1628,6 +1651,8 @@ const LeaveHistoryPage = () => {
 
                   dossierfiltred.map((leave)=> (
                   <tr key={leave._id}>
+                    { leave.status === "Livré"?
+                    <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1681,6 +1706,12 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                     </>
+                     :
+
+                     null
+
+                    }
                   </tr>
                 ))
 
@@ -1691,6 +1722,8 @@ const LeaveHistoryPage = () => {
 
                 filtreltabld.map((leave)=> (
                   <tr key={leave._id}>
+                    { leave.status === "Livré"?
+                    <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1744,6 +1777,12 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                    </>
+
+                    :
+                    null
+
+                     }
                   </tr>
                 ))
 
@@ -1751,6 +1790,8 @@ const LeaveHistoryPage = () => {
 
                 filtreotd.map((leave)=> (
                   <tr key={leave._id}>
+                    { leave.status === "Livré"?
+                    <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1804,6 +1845,11 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                    </>
+                    :
+                    null
+
+                    }
                   </tr>
                 ))
 
@@ -1811,6 +1857,8 @@ const LeaveHistoryPage = () => {
 
                 filtreclientd.map((leave)=> (
                   <tr key={leave._id}>
+                     { leave.status === "Livré"?
+                    <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1864,6 +1912,10 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                    </>
+                    :
+                    null
+                    }
                   </tr>
                 )) 
 
@@ -1871,6 +1923,8 @@ const LeaveHistoryPage = () => {
 
                 leavess.map((leave)=> (
                   <tr key={leave._id}>
+                     { leave.status === "Livré"?
+                    <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1924,6 +1978,15 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                      
+                      </>
+
+                      :
+
+                      null
+
+                    }
+
                   </tr>
                 )) 
 
@@ -2079,6 +2142,8 @@ const LeaveHistoryPage = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbOt}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
@@ -2100,13 +2165,26 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                    
+                    </>
+
+                    :
+
+                    null
+
+                     }
+
                   </tr>
+
+                   
+
 
                   :
 
                   null
-
-
+                  
+  
+               
 
 
                   }
@@ -2126,6 +2204,8 @@ const LeaveHistoryPage = () => {
                      
 
                    <tr key={leave._id}>
+                     {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbOt}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
@@ -2147,6 +2227,17 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+                    
+
+                    </>
+
+                    :
+
+                    null
+
+                     }
+
+
                   </tr>
 
                   :
@@ -2170,6 +2261,8 @@ const LeaveHistoryPage = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbOt}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
@@ -2191,6 +2284,16 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+
+                    </>
+
+                    :
+
+                    null
+
+                     }
+
+
                   </tr>
 
                   :
@@ -2214,6 +2317,8 @@ const LeaveHistoryPage = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbOt}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
@@ -2235,6 +2340,16 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+
+                    </>
+
+                    :
+
+                    null
+
+                     }
+
+
                   </tr>
 
                   :
@@ -2259,6 +2374,8 @@ const LeaveHistoryPage = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbOt}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
@@ -2280,6 +2397,16 @@ const LeaveHistoryPage = () => {
                       </span>
 
                     </td>
+
+                    </>
+
+                    :
+
+                    null
+
+                     }
+
+
                   </tr>
 
                   :
@@ -2432,6 +2559,9 @@ const LeaveHistoryPage = () => {
 
                   dossierfiltred.map((leave)=> (
                    <tr key={leave._id}>
+
+                    {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -2453,7 +2583,13 @@ const LeaveHistoryPage = () => {
                     
                    
 
-                    
+                    </>
+
+                    :
+
+                    null
+
+                     }
                     
                    
                   </tr>
@@ -2466,6 +2602,8 @@ const LeaveHistoryPage = () => {
 
                 filtreltabld.map((leave)=> (
                   <tr key={leave._id}>
+                     {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -2484,6 +2622,15 @@ const LeaveHistoryPage = () => {
                       }
                       
                     </td>
+
+
+                    </>
+
+                    :
+
+                    null
+
+                     }
                     
                     
                   </tr>
@@ -2493,6 +2640,9 @@ const LeaveHistoryPage = () => {
 
                 filtreotd.map((leave)=> (
                   <tr key={leave._id}>
+
+                     {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -2511,6 +2661,14 @@ const LeaveHistoryPage = () => {
                       }
                       
                     </td>
+
+                    </>
+
+                    :
+
+                    null
+
+                     }
                     
                    
                   </tr>
@@ -2520,6 +2678,9 @@ const LeaveHistoryPage = () => {
 
                 filtreclientd.map((leave)=> (
                   <tr key={leave._id}>
+
+                    {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -2538,6 +2699,15 @@ const LeaveHistoryPage = () => {
                       }
                       
                     </td>
+
+
+                     </>
+
+                    :
+
+                    null
+
+                     }
                     
                     
                   </tr>
@@ -2547,6 +2717,9 @@ const LeaveHistoryPage = () => {
 
                 leavess.map((leave)=> (
                   <tr key={leave._id}>
+
+                     {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -2565,6 +2738,15 @@ const LeaveHistoryPage = () => {
                       }
                       
                     </td>
+
+
+                    </>
+
+                    :
+
+                    null
+
+                     }
                     
                     
                   </tr>

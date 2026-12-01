@@ -8,10 +8,13 @@ import SidebarLayout from "../components/SidebarLayout";
 import client from "../api/client";
 import getApiErrorMessage from "../utils/getApiErrorMessage";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const emptyClient = { nccClient: "", nomClient: "", mailClient: "", localClient: "", nubClient: "", diminClient: ""};
 
 const AdminClient = () => {
+
+  const { user } = useAuth();
   const [clients, setClients] = useState([]);
   const [form, setForm] = useState(emptyClient);
   const [loading, setLoading] = useState(true);
@@ -34,6 +37,25 @@ const AdminClient = () => {
     { to: "/factures", label: "Factures" },
     { to: "/releves", label: "Relevés" },
     { to: "/admin/tickets", label: "Messages" }
+  ];
+
+   const navItemsl = [
+    { to: "/employee", label: "Dashboard" },
+    { to: "/employee/apply", label: "Ouverture Dossiers" },
+    { to: "/employee/history", label: "Liste de Dossiers" },
+    { to: "/employee/analytics", label: "Rapport" },
+    { to: "/employee/client", label : "Gestion des Clients" },
+    { to: "/employee/fournisseurs", label : "Gestion des Fournisseurs" },
+    { to: "/assurance", label: "Assurances" },
+    { to: "/exo", label: "Exo" },
+    { to: "/declaration", label: "Declaration" },
+    { to: "/regul", label: "Regularisation" },
+    { to: "/bae", label: "BAE" },
+    { to: "/bpafac", label: "En attente de BPA" },
+    { to: "/bcfac", label: "En attente de BC" },
+    { to: "/factures", label: "Factures" },
+    { to: "/releves", label: "Relevés" },
+    { to: "/employee/tickets", label: "Message" },
   ];
 
   const loadUsers = async () => {
@@ -84,6 +106,10 @@ const AdminClient = () => {
   };
 
   return (
+
+    <>
+
+    { user.role === "admin"?
     <SidebarLayout title="Admin Panel" items={navItemsa}>
       <section className="glass-card p-4 sm:p-5">
         <h2 className="mb-3 text-xl font-bold">Generer un Client</h2>
@@ -227,6 +253,160 @@ const AdminClient = () => {
         )}
       </section>
     </SidebarLayout>
+
+    :
+    user.poste === "Logisticien"?
+    <SidebarLayout title="Clients" items={navItemsl}>
+      <section className="glass-card p-4 sm:p-5">
+        <h2 className="mb-3 text-xl font-bold">Generer un Client</h2>
+        {error && <p className="mb-2 rounded-xl bg-rose-50 p-3 text-sm text-rose-600">{error}</p>}
+        {message && (
+          <p className="mb-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700">{message}</p>
+        )}
+        <form onSubmit={createUser} className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <input
+            className="field"
+            placeholder="N°CC"
+            value={form.nccClient}
+            onChange={(e) => setForm((p) => ({ ...p, nccClient: e.target.value }))}
+            required
+          />
+          <input
+            className="field"
+            placeholder="Nom de Client"
+            value={form.nomClient}
+            onChange={(e) => setForm((p) => ({ ...p, nomClient: e.target.value }))}
+            required
+          />
+          
+          <input
+            className="field"
+            type="email"
+            placeholder="Email du Client"
+            value={form.mailClient}
+            onChange={(e) => setForm((p) => ({ ...p, mailClient: e.target.value }))}
+            required
+          />
+
+          <input
+            className="field"
+            placeholder="Situation géographique"
+            value={form.localClient}
+            onChange={(e) => setForm((p) => ({ ...p, localClient: e.target.value }))}
+            required
+          />
+
+
+          <input
+            className="field"
+            placeholder="Téléphone Client"
+            value={form.nubClient}
+            onChange={(e) => setForm((p) => ({ ...p, nubClient: e.target.value }))}
+            required
+          />
+
+
+          <input
+            className="field"
+            min={3}
+            max={4}
+            placeholder="Abregé du Nom (en Majuscule)"
+            value={form.diminClient}
+            onChange={(e) => setForm((p) => ({ ...p, diminClient: e.target.value }))}
+            required
+          />
+
+
+           
+         {/**  <div className="flex gap-2">
+            <select
+              className="field"
+              required
+              value={form.role}
+              onChange={(e) => setForm((p) => ({ ...p, role: e.target.value }))}
+            >
+              <option value=""></option>
+              <option value="employee">Employé</option>
+              <option value="admin">Administrateur</option>
+            
+              
+            </select> 
+
+            </div>*/}
+
+           <div className="flex gap-2">
+           
+            <button className="btn-primary" type="submit">
+              Ajouter
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section className="glass-card p-4 sm:p-5">
+        <h2 className="mb-3 text-xl font-bold">Clients</h2>
+        {loading ? (
+          <p className="text-slate-500">Chargement...</p>
+        ) : (
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>N° CC</th>
+                  <th>Nom</th>
+                  <th>Diminitif</th>
+                  <th></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {clients.map((client) => (
+                  <tr key={client._id}>
+                    <td>{client.nccClient}</td>
+                    <td>{client.nomClient}</td>
+                    
+                    <td>
+                      
+                       {client.diminClient}
+                     
+                    </td>
+
+                    <td>
+                      <Link
+                        type="button"
+                        className="btn-primary text-xs"
+                        to={"/employee/clientUpt/"+client._id}
+                      >
+                       Modifier
+                      </Link>
+                    </td>
+
+
+                    <td>
+                      <button
+                        type="button"
+                        className="btn-danger text-xs"
+                        onClick={() => deleteUser(client._id)}
+                      >
+                       Surprimer
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </SidebarLayout>
+
+    : 
+
+    null
+
+    }
+
+    </>
   );
 };
 

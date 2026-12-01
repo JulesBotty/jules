@@ -50,7 +50,7 @@ const Onely = () => {
     setError("");
     setMessage("");
 
-    leaves.status = "Aprouvé";
+    leaves.status = "Ouvert";
 
     try {
       await client.put(
@@ -102,6 +102,64 @@ const Onely = () => {
     }
   };
 
+
+   const onSubmitl = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    setMessage("");
+
+    leaves.status = "Livré"
+
+    try {
+      await client.put(
+        `/leaves/updateleave/${id}`,
+        leaves,  
+      );
+      setMessage("Enregistré");
+      toast.success("Enregistré");
+
+      setLeaves();
+      
+       navigate('/employee/history');
+     
+    } catch (err) {
+      setError(err.response?.data?.message || "Errer d'enregistrement");
+      toast.error(err.response?.data?.message || "Errer d'enregistrement");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  const onSubmita = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    setMessage("");
+
+    leaves.status = "Annulé"
+
+    try {
+      await client.put(
+        `/leaves/updateleave/${id}`,
+        leaves,  
+      );
+      setMessage("Enregistré");
+      toast.success("Enregistré");
+
+      setLeaves();
+      
+       navigate('/employee/history');
+     
+    } catch (err) {
+      setError(err.response?.data?.message || "Errer d'enregistrement");
+      toast.error(err.response?.data?.message || "Errer d'enregistrement");
+    } finally {
+      setLoading(false);
+    }
+  };
+
  
   const navItems = [
     { to: "/employee", label: "Dashboard" },
@@ -130,33 +188,25 @@ const Onely = () => {
     { to: "/employee/tickets", label: "Message" }
   ];
 
-  const navItemsl = [
+   const navItemsl = [
     { to: "/employee", label: "Dashboard" },
     { to: "/employee/apply", label: "Ouverture Dossiers" },
     { to: "/employee/history", label: "Liste de Dossiers" },
     { to: "/employee/analytics", label: "Rapport" },
-     { to: "/bpafac", label: "En attente de BPA" },
-    { to: "/bcfac", label: "En attente de BC" },
-    { to: "/factures", label: "Factures" },
-    { to: "/releves", label: "Relevés" },
+    { to: "/employee/client", label : "Gestion des Clients" },
+    { to: "/employee/fournisseurs", label : "Gestion des Fournisseurs" },
     { to: "/assurance", label: "Assurances" },
     { to: "/exo", label: "Exo" },
     { to: "/declaration", label: "Declaration" },
     { to: "/regul", label: "Regularisation" },
     { to: "/bae", label: "BAE" },
+    { to: "/bpafac", label: "En attente de BPA" },
+    { to: "/bcfac", label: "En attente de BC" },
+    { to: "/factures", label: "Factures" },
+    { to: "/releves", label: "Relevés" },
     { to: "/employee/tickets", label: "Message" },
   ];
 
-
-
-
- 
-
-
- 
-
-
- 
   
 
   return (
@@ -322,54 +372,6 @@ const Onely = () => {
 
   </div>
 
-        : user.poste === "Logisticien" ?
-     <div className="glass-card mx-auto max-w-3xl space-y-4 p-5 sm:p-2  grid gap-4 md:grid-cols-2">
-      <div>
-        <form onSubmit={onSubmit} >
-
-         <input
-          className="field"
-          type="hidden"
-          name="status"
-          value={leaves.status}
-          onChange={onChange}
-          required
-
-        />     
-
-        <button  type="button"  disabled={loading} className="btn-accent ">
-          {loading ? "Chargement..." : "Aprouver"}
-        </button>
-
-
-        </form>
-      </div>
-       
-      <div>
-
-        <form onSubmit={onSubmitr} >
-
-         <input
-          className="field"
-          type="hidden"
-          name="status"
-          value={leaves.status}
-          onChange={onChange}
-          required
-
-        />  
-
-         <button  type="button" disabled={loading} className="btn-danger  ">
-          {loading ? "Chargement..." : "Rejeter"}
-        </button>
-          
-
-        </form>
-
-      </div>
-
-     </div>
-
         : 
         null
 
@@ -386,9 +388,11 @@ const Onely = () => {
 
 
 :user.poste === "Logisticien"? 
+
+
     <SidebarLayout title="Détail" items={navItemsl}> 
 
-  
+
 
        <div className="glass-card mx-auto max-w-3xl space-y-4 p-5 sm:p-8">
         {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-600">{error}</p>}
@@ -526,66 +530,93 @@ const Onely = () => {
         <label className="block mb-3 text-sm font-semibold text-slate-700">Observation: {leaves.reason}</label>
        </h1>
        {
-         user.poste === "Secretaire"?
-<div>
-         <Link
-          className=" btn-primary w-full sm:w-auto "
-          to={"/onleave/"+leaves._id}
-                                
-          type="button"
-           >
-          Actualiser 
-                                   
-         </Link>
+          user.poste === "Logisticien" ?
+
+     <div className="glass-card mx-auto max-w-3xl space-y-4 p-5 sm:p-2  grid gap-4 md:grid-cols-4">
+      
+
+      { leaves.status === "Ouvert" ?
+
+      <>
+
+      <button  type="button" onClick={onSubmitl} disabled={loading} className="btn-access  ">
+          {loading ? "Chargement..." : "Livré"}
+        </button>
 
 
-  </div>
+         <button  type="button" onClick={onSubmita} disabled={loading} className="btn-danger  ">
+          {loading ? "Chargement..." : "Annuler"}
+        </button>
 
-        : user.poste === "Logisticien" ?
-     <div className="glass-card mx-auto max-w-3xl space-y-4 p-5 sm:p-2  grid gap-4 md:grid-cols-2">
-      <div>
-        <form onSubmit={onSubmit} >
+      </>
 
-         <input
-          className="field"
-          type="hidden"
-          name="status"
-          value={leaves.status}
-          onChange={onChange}
-          required
+      : 
 
-        />     
+      leaves.status === "Rejeté" ?
+         
+      <>
 
-        <button  type="button"  disabled={loading} className="btn-primary ">
+       <button  type="button" onClick={onSubmit}  disabled={loading} className="btn-primary ">
           {loading ? "Chargement..." : "Aprouver"}
         </button>
 
 
-        </form>
-      </div>
-       
-      <div>
+        <button  type="button" onClick={onSubmitl} disabled={loading} className="btn-access  ">
+          {loading ? "Chargement..." : "Livré"}
+        </button>
 
-        <form onSubmit={onSubmitr} >
 
-         <input
-          className="field"
-          type="hidden"
-          name="status"
-          value={leaves.status}
-          onChange={onChange}
-          required
+         <button  type="button" onClick={onSubmita} disabled={loading} className="btn-danger  ">
+          {loading ? "Chargement..." : "Annuler"}
+        </button>
+      
 
-        />  
+      </>
 
-         <button  type="button" disabled={loading} className="btn-danger  ">
+      : 
+
+      leaves.status === "Livré" ?
+
+      null
+
+      : 
+
+      leaves.status === "Annulé" ?
+
+      <button  type="button" onClick={onSubmit}  disabled={loading} className="btn-primary ">
+          {loading ? "Chargement..." : "Aprouver"}
+        </button>
+
+      : 
+
+      
+
+    <>
+       <button  type="button" onClick={onSubmit}  disabled={loading} className="btn-primary ">
+          {loading ? "Chargement..." : "Aprouver"}
+        </button>
+
+
+         <button  type="button" onClick={onSubmitr} disabled={loading} className="btn-success  ">
           {loading ? "Chargement..." : "Rejeter"}
         </button>
+
+        <button  type="button" onClick={onSubmitl} disabled={loading} className="btn-access  ">
+          {loading ? "Chargement..." : "Livré"}
+        </button>
+
+
+         <button  type="button" onClick={onSubmita} disabled={loading} className="btn-danger  ">
+          {loading ? "Chargement..." : "Annuler"}
+        </button>
+
+      </>
+
+      }
+
+       
           
-
-        </form>
-
-      </div>
+         
 
      </div>
 

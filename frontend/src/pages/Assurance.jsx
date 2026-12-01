@@ -65,7 +65,9 @@ const Assurance = () => {
     { to: "/employee/apply", label: "Ouverture Dossiers" },
     { to: "/employee/history", label: "Liste de Dossiers" },
     { to: "/employee/analytics", label: "Rapport" },
-     { to: "/bpafac", label: "En attente de BPA" },
+    { to: "/employee/client", label : "Gestion des Clients" },
+    { to: "/employee/fournisseurs", label : "Gestion des Fournisseurs" },
+    { to: "/bpafac", label: "En attente de BPA" },
     { to: "/bcfac", label: "En attente de BC" },
     { to: "/factures", label: "Factures" },
     { to: "/releves", label: "Relevés" },
@@ -74,7 +76,11 @@ const Assurance = () => {
     { to: "/declaration", label: "Declaration" },
     { to: "/regul", label: "Regularisation" },
     { to: "/bae", label: "BAE" },
-     { to: "/employee/tickets", label: "Message" }
+    { to: "/bpafac", label: "En attente de BPA" },
+    { to: "/bcfac", label: "En attente de BC" },
+    { to: "/factures", label: "Factures" },
+    { to: "/releves", label: "Relevés" },
+    { to: "/employee/tickets", label: "Message" },
   ];
 
   const navItemsd = [
@@ -510,7 +516,8 @@ const Assurance = () => {
 
     : user.poste === "Facturier" ?
     
-    <SidebarLayout title="Liste de Dossiers" items={navItemsfac}>
+  <SidebarLayout title="Liste de Dossiers" items={navItemsfac}>
+
 
 
       <section className="glass-card p-6 sm:p-2">
@@ -943,6 +950,8 @@ const Assurance = () => {
         )}
       </section>
 
+      
+
 
 
     </SidebarLayout> 
@@ -1042,6 +1051,8 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+                    {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1064,6 +1075,16 @@ const Assurance = () => {
                       </span>
 
                     </td>
+
+                     </>
+
+                    :
+
+                    null
+
+                     }
+
+
                   </tr>
 
                   :
@@ -1090,6 +1111,9 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1112,6 +1136,16 @@ const Assurance = () => {
                       </span>
 
                     </td>
+
+                    </>
+
+                    :
+
+                    null
+
+                     }
+
+
                   </tr>
 
                   :
@@ -1138,6 +1172,9 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+
+                    {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1160,6 +1197,15 @@ const Assurance = () => {
                       </span>
 
                     </td>
+
+                     </>
+
+                    :
+
+                    null
+
+                     }
+
                   </tr>
 
                   :
@@ -1280,13 +1326,20 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
                     <td className="capitalize">{leave.nbOt}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.dateassur }</td>
-                    
+                     </>
+                     :
+
+                     null
+
+                      }
                     
                   </tr>
 
@@ -1314,6 +1367,9 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1321,6 +1377,12 @@ const Assurance = () => {
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.dateassur }</td>
                     
+                    </>
+                     :
+
+                     null
+
+                      }
                     
                   </tr>
 
@@ -1348,12 +1410,22 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
                     <td className="capitalize">{leave.nbOt}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.dateassur }</td>
+
+                    </>
+                     :
+
+                     null
+
+                      }
                     
                    
                   </tr>
@@ -1480,6 +1552,9 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+
+                       {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1502,6 +1577,14 @@ const Assurance = () => {
                       </span>
 
                     </td>
+
+                    </>
+                     :
+
+                     null
+
+                      }
+
                   </tr>
 
                   :
@@ -1528,6 +1611,9 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1550,6 +1636,13 @@ const Assurance = () => {
                       </span>
 
                     </td>
+
+                     </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1576,6 +1669,9 @@ const Assurance = () => {
                      
 
                      <tr key={leave._id}>
+
+                       {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -1598,6 +1694,13 @@ const Assurance = () => {
                       </span>
 
                     </td>
+
+                    </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :

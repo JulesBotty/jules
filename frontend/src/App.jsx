@@ -302,6 +302,48 @@ const App = () => (
       }
     />
 
+    <Route
+      path="/employee/client"
+      element={
+        <ProtectedRoute roles={["employee"]}>
+          <AdminClient />
+        </ProtectedRoute>
+      }
+    />
+
+
+    <Route
+      path="/employee/clientUpt/:id"
+      element={
+        <ProtectedRoute roles={["employee"]}>
+          <AdminClientUpt />
+        </ProtectedRoute>
+      }
+    />
+
+
+
+
+    
+     <Route
+      path="/employee/fournisseurs"
+      element={
+        <ProtectedRoute roles={["employee"]}>
+          <AdminFournis/>
+        </ProtectedRoute>
+      }
+    />
+
+
+     <Route
+      path="/employee/fournisUpt/:id"
+      element={
+        <ProtectedRoute roles={["employee"]}>
+          <AdminFournisUpt />
+        </ProtectedRoute>
+      }
+    />
+
 
     <Route
       path="/essai"
