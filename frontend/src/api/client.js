@@ -2,8 +2,8 @@ import axios, { Axios } from "axios";
 
 const normalizeBaseUrl = (value) => value.replace(/\/+$/, "");
 //const apiBaseUrl = normalizeBaseUrl("http://localhost:5000/api" || "/api");
-//const apiBaseUrl = normalizeBaseUrl("https://backend-5pdl.onrender.com/api" || "/api");
-const apiBaseUrl = normalizeBaseUrl("https://jules-livid-one.vercel.app/api" || "/api");
+const apiBaseUrl = normalizeBaseUrl("https://backend-5pdl.onrender.com/api" || "/api");
+//const apiBaseUrl = normalizeBaseUrl("https://jules-livid-one.vercel.app/api" || "/api");
 
 const client = axios.create({
   baseURL: apiBaseUrl
