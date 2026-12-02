@@ -14,11 +14,12 @@ import cookieParser from "cookie-parser";
 
 const app = express();
 
-const PORT = process.env.PORT || 3000;
+//const PORT = process.env.PORT || 3000;
+const PORT = 5000 || 3000;
 
-//const allowedOrigins = (process.env.CORS_ORIGIN || "https://jules-seven-liard.vercel.app/")
-const allowedOrigins = (process.env.CORS_API_ORIGIN || "")
-//const allowedOrigins = (process.env.CORS_API_ORIGIN_V || "")
+//const allowedOrigins = (process.env.CORS_ORIGIN || "")
+//const allowedOrigins = (process.env.CORS_API_ORIGIN || "")
+const allowedOrigins = ("https://ifltest.vercel.app/" || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
