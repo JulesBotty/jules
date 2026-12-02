@@ -18,6 +18,7 @@ const app = express();
 const PORT = 5000 || 3000;
 
 //const allowedOrigins = (process.env.CORS_ORIGIN || "")
+
 //const allowedOrigins = (process.env.CORS_API_ORIGIN || "")
 const allowedOrigins = ("https://ifltest.vercel.app/" || "")
   .split(",")
