@@ -8,7 +8,7 @@ const resetAdminPassword = async () => {
     await connectDB();
 
     const email = process.env.ADMIN_EMAIL || "admin@company.com";
-    const password = process.env.ADMIN_PASSWORD;
+    const password = process.env.ADMIN_PASSWORD || "Admin@123";
 
     if (!password) {
       throw new Error("ADMIN_PASSWORD is required to reset admin password");
