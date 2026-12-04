@@ -17,9 +17,9 @@ const app = express();
 //const PORT = process.env.PORT || 3000;
 const PORT = 5000 || 3000;
 
-const allowedOrigins = (process.env.CORS_ORIGIN || "")
-//const allowedOrigins = (process.env.CORS_API_ORIGIN || "")
-//const allowedOrigins = ("https://ifltest.vercel.app/" || "")
+//const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+//const allowedOrigins = (process.env.CORS_API_ORIGIN || "https://jules-w9mo.onrender.com")
+const allowedOrigins = ("https://jules-weld.vercel.app/" || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
