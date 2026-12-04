@@ -1044,6 +1044,8 @@ const Exo = () => {
                      
 
                      <tr key={leave._id}>
+                       {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize">{leave.nblettreexo }</td>
@@ -1065,6 +1067,12 @@ const Exo = () => {
                       </span>
 
                     </td>
+                     </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1091,6 +1099,8 @@ const Exo = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.nblettreexo }</td>
@@ -1112,6 +1122,13 @@ const Exo = () => {
                       </span>
 
                     </td>
+
+                     </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1138,6 +1155,8 @@ const Exo = () => {
                      
 
                      <tr key={leave._id}>
+                       {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.nblettreexo }</td>
@@ -1159,6 +1178,12 @@ const Exo = () => {
                       </span>
 
                     </td>
+                     </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1279,11 +1304,13 @@ const Exo = () => {
                      
 
                      <tr key={leave._id}>
+                      
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize">{leave.nblettreexo }</td>
                     <td className="capitalize">{leave.dateexodgd }</td>
                     <td className="capitalize">{leave.dateexoclient }</td>
+                    
                     
                     
                   </tr>
@@ -1312,11 +1339,13 @@ const Exo = () => {
                      
 
                      <tr key={leave._id}>
+                      
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.nblettreexo }</td>
                     <td className="capitalize"> {leave.dateexodgd }</td>
                     <td className="capitalize"> {leave.dateexoclient }</td>
+                    
                     
                     
                   </tr>
@@ -1345,11 +1374,14 @@ const Exo = () => {
                      
 
                      <tr key={leave._id}>
+
+                      
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.nblettreexo }</td>
                     <td className="capitalize"> {leave.dateexodgd }</td>
                     <td className="capitalize"> {leave.dateexoclient }</td>
+                    
                     
                     
                   </tr>

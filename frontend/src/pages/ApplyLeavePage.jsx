@@ -87,7 +87,7 @@ const ApplyLeavePage = () => {
   ];
 
 
-  if (user.poste === "Logisticien") {
+  if (user.poste === "Logisticien" || form.leaveType === "Prestation") {
 
    form.status = "Ouvert";
 

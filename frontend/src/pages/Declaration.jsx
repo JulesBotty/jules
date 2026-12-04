@@ -299,6 +299,8 @@ const Declaration = () => {
 
                   dossierfiltre.map((leave)=> (
                   <tr key={leave._id}>
+                     {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -332,6 +334,15 @@ const Declaration = () => {
                       </span>
 
                     </td>
+
+                    </>
+                     :
+
+                     null
+
+                      }
+
+
                   </tr>
                 ))
 
@@ -342,6 +353,8 @@ const Declaration = () => {
 
                 filtreltabl.map((leave)=> (
                   <tr key={leave._id}>
+                     {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.cetegorie} {leave.leaveType}</td>
                     <td className="capitalize">{leave.client}</td>
@@ -375,6 +388,15 @@ const Declaration = () => {
                       </span>
 
                     </td>
+
+                     </>
+                     :
+
+                     null
+
+                      }
+
+
                   </tr>
                 ))
 
@@ -1043,6 +1065,8 @@ const Declaration = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.datetiragedecla }</td>
@@ -1063,6 +1087,15 @@ const Declaration = () => {
                       </span>
 
                     </td>
+
+                    </>
+                     :
+
+                     null
+
+                      }
+
+
                   </tr>
 
                   :
@@ -1089,6 +1122,9 @@ const Declaration = () => {
                      
 
                      <tr key={leave._id}>
+
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.datetiragedecla }</td>
@@ -1109,6 +1145,12 @@ const Declaration = () => {
                       </span>
 
                     </td>
+                    </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1135,6 +1177,8 @@ const Declaration = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.datetiragedecla }</td>
@@ -1155,6 +1199,14 @@ const Declaration = () => {
                       </span>
 
                     </td>
+                    
+                    </>
+                     :
+
+                     null
+
+                      }
+
                   </tr>
 
                   :

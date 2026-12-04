@@ -1044,6 +1044,8 @@ const Bae = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.nblettreexo }</td>
@@ -1066,6 +1068,12 @@ const Bae = () => {
                       </span>
 
                     </td>
+                     </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1092,6 +1100,8 @@ const Bae = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.nblettreexo }</td>
@@ -1113,6 +1123,12 @@ const Bae = () => {
                       </span>
 
                     </td>
+                    </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1139,6 +1155,8 @@ const Bae = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.nblettreexo }</td>
@@ -1160,6 +1178,12 @@ const Bae = () => {
                       </span>
 
                     </td>
+                    </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :

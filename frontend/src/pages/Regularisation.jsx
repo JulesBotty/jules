@@ -1043,6 +1043,8 @@ const Regularisation = () => {
                      
 
                      <tr key={leave._id}>
+                       {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.statusregul }</td>
@@ -1063,6 +1065,12 @@ const Regularisation = () => {
                       </span>
 
                     </td>
+                    </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1089,6 +1097,8 @@ const Regularisation = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.statusregul }</td>
@@ -1109,6 +1119,13 @@ const Regularisation = () => {
                       </span>
 
                     </td>
+
+                    </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
@@ -1135,6 +1152,8 @@ const Regularisation = () => {
                      
 
                      <tr key={leave._id}>
+                      {leave.status === "Ouvert" || leave.status === "Livré" ?
+                      <>
                     <td className="capitalize">{leave.nbDossier}</td>
                     <td className="capitalize">{leave.nbltabl}</td>
                     <td className="capitalize"> {leave.statusregul }</td>
@@ -1155,6 +1174,12 @@ const Regularisation = () => {
                       </span>
 
                     </td>
+                    </>
+                     :
+
+                     null
+
+                      }
                   </tr>
 
                   :
